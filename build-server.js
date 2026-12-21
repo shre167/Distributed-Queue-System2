@@ -22,7 +22,7 @@ try {
     target: 'node18',
     format: 'cjs',
     sourcemap: false,
-    external: ['express', 'vite', 'dotenv'],
+    external: [],
     logLevel: 'info',
   });
 
