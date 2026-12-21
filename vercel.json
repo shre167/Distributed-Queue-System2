@@ -2,13 +2,10 @@
   "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "env": {
-    "NODE_ENV": "production"
-  },
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "/:path*"
+      "destination": "https://queue-system-grsf.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
