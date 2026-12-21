@@ -10,7 +10,30 @@ import { apiRouter } from "./server/api";
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3000;
+
+  // CORS middleware for cross-origin requests
+  const allowedOrigins = process.env.NODE_ENV === "production" 
+    ? [
+        "https://queue-system.vercel.app", // Update this to your Vercel domain
+        process.env.APP_URL,
+      ].filter(Boolean)
+    : ["http://localhost:3000", "http://localhost:5173"];
+
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (allowedOrigins.includes(origin)) {
+      res.header("Access-Control-Allow-Origin", origin);
+    }
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    
+    if (req.method === "OPTIONS") {
+      res.sendStatus(200);
+    } else {
+      next();
+    }
+  });
 
   // Middleware for parsing requests
   app.use(express.json());

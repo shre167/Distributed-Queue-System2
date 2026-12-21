@@ -64,10 +64,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div>
               <h1 className="font-serif italic text-base text-slate-100 tracking-tight leading-none">
-                Scheduler Core
+                Distributed Queue
               </h1>
               <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-brand block mt-1">
-                v1.0.0 // Distributed
+                System v1.0.0
               </span>
             </div>
           </div>

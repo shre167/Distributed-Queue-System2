@@ -294,10 +294,10 @@ export default function App() {
           </div>
           <div>
             <h1 className="font-serif italic text-sm text-slate-100 tracking-tight leading-none">
-              Scheduler Core
+              Distributed Queue
             </h1>
             <span className="text-[9px] font-mono uppercase tracking-[0.15em] text-brand block mt-0.5">
-              Distributed v1.0.0
+              System v1.0.0
             </span>
           </div>
         </div>
