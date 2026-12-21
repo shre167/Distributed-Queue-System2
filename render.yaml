@@ -14,9 +14,3 @@ services:
         value: 3000
       - key: GEMINI_API_KEY
         sync: false
-    
-    # Persist data directory across deployments
-    disk:
-      name: data
-      mountPath: /opt/render/project/data
-      sizeGB: 1
